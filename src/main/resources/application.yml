@@ -1,0 +1,26 @@
+server:
+  port: 8080 # El Gateway será nuestra puerta de entrada principal en el puerto 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # Regla para el microservicio de Usuarios
+        - id: usuarios-ms
+          uri: http://localhost:8081 # Lo redirige al puerto del servicio de usuarios
+          predicates:
+            - Path=/api/v1/socios/** # Cuando la URL empieza con /api/v1/socios/..
+
+        # Regla para el microservicio de Inventario
+        - id: inventario-ms
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/v1/equipos/**
+
+        # Regla para el microservicio de Rutinas
+        - id: rutinas-ms
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/v1/rutinas/**
